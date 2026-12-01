@@ -76,7 +76,7 @@ function computeRecap(year){
   if(e.location==='Coffee Shop'){shopMeth[e.method]=(shopMeth[e.method]||0)+1;if(e.shop)shops[e.shop]=(shops[e.shop]||0)+1;}
  });
  R.months=months;R.hours=hours;R.wd=wd;
- R.topMonth=amax(months,R.endMonth);var lo=-1;for(var mi=0;mi<=R.endMonth;mi++){if(months[mi]>0&&(lo<0||months[mi]<months[lo]))lo=mi;}R.lowMonth=lo<0?0:lo;
+ R.topMonth=amax(months,R.endMonth);var lo=-1,lastFull=(R.partial&&R.endMonth>0)?R.endMonth-1:R.endMonth;for(var mi=0;mi<=lastFull;mi++){if(months[mi]>0&&(lo<0||months[mi]<months[lo]))lo=mi;}R.lowMonth=lo<0?0:lo;
  var tmDays=(R.topMonth===end.getMonth()&&year===end.getFullYear())?end.getDate():new Date(year,R.topMonth+1,0).getDate();
  R.topMonthPerDay=months[R.topMonth]/tmDays;
  var ei=0,li=0;list.forEach(function(x,j){if(x.m<list[ei].m)ei=j;if(x.m>list[li].m)li=j;});
@@ -332,7 +332,7 @@ function buildSlides(R){
  var sb=[kick('Shop life')],topS=R.shops[0];
  if(!R.shopVisits)sb.push(txt('Home is where the coffee is.',96,CREAM,'left',900,1.04),txt('Not a single coffee shop visit logged in '+y+'. Your kitchen is the only caf\u00e9 you need.',42,MUTED,'left',500,1.3));
  else{
-  if(topS&&topS.n>=R.unnamed)sb.push(txt(topS.name+' was your spot.',96,CREAM,'left',900,1.04),big(fI(topS.n),240),txt(pl(topS.n,'visit')+' this year',60,CREAM,'left',800));
+  if(topS)sb.push(txt(topS.name+' was your spot.',96,CREAM,'left',900,1.04),big(fI(topS.n),240),txt(pl(topS.n,'visit')+' this year',60,CREAM,'left',800));
   else sb.push(txt(fI(R.shopVisits)+' coffee shop visits.',96,CREAM,'left',900,1.04),
    txt((topS?'Most-logged spot by name: '+topS.name+', '+fI(topS.n)+' '+pl(topS.n,'visit')+'. ':'')+'Name your shops when you log, and next year\'s slide crowns a winner.',42,MUTED,'left',500,1.3));
   if(R.shops.length>1)sb.push(ranks(R.shops.slice(0,5).map(function(o){return{name:o.name,r:fI(o.n)+' '+pl(o.n,'visit'),v:o.n};}),{rh:88}));
