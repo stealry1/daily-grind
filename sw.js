@@ -1,5 +1,5 @@
 /* Daily Grind service worker — offline app shell */
-var CACHE = 'daily-grind-v8';
+var CACHE = 'daily-grind-v10';
 var SHELL = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ var SHELL = [
   'icon-180.png',
   'icon-192.png',
   'icon-512.png',
+  'recap.js',
   'favicon.png'
 ];
 
