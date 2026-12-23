@@ -1,5 +1,5 @@
 /* Daily Grind service worker — offline app shell */
-var CACHE = 'daily-grind-v13';
+var CACHE = 'daily-grind-v14';
 var SHELL = [
   './',
   'index.html',
